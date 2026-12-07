@@ -134,7 +134,7 @@ function deal(i){if(i>=G.P.length)return night();const p=G.P[i];turn(p.n,'VER MI
 /* noche */
 function night(){G.night++;theme('night');sfx('sleep');info('Cae la noche','Noche '+G.night+'. El pueblo duerme. Todos, ojos cerrados.',()=>{const a=r=>G.P.findIndex(p=>p.r===r&&p.alive),has=r=>G.P.some(p=>p.r===r),L=[];
 const add=(r,t,fn)=>{if(has(r))L.push(a(r)<0?c=>fake(t,c):c=>wake(t,r==='lobo'?'howl':'wake',()=>fn(a(r),c)))};
-if(G.night===1)add('cupido','Cupido',(me,c)=>cupido(me,c));add('lobo','Los hombres lobo',(me,c)=>lobos(c));add('vidente','La vidente',vidente);add('bruja','La bruja',(me,c)=>witch(c));add('nina','La niña',nina);if(has('enterrador')&&!G.grave)add('enterrador','El enterrador',entierro);
+if(G.night===1)add('cupido','Cupido',(me,c)=>cupido(me,c));add('lobo','Los hombres lobo',(me,c)=>lobos(c));add('vidente','La vidente',vidente);add('bruja','La bruja',(me,c)=>witch(c));if(has('enterrador')&&!G.grave)add('enterrador','El enterrador',entierro);
 const run=i=>i>=L.length?dawn():L[i](()=>run(i+1));run(0)},'COMENZAR')}
 function wake(t,s,act){sfx(s);show(`<div class="card center"><p class="eb">Narrador</p><h2>${t}, despierta</h2><p class="sub">Los demás siguen con los ojos cerrados. Quien tenga este personaje coge el móvil.</p></div><button class="btn" id="o">ESTOY LISTO</button>`,{'#o':act})}
 function sleepy(t,c){sfx('sleep');show(`<div class="card center"><h2>${t} vuelve a dormir</h2><p class="sub">Pasa el móvil al centro de la mesa.</p></div>`);setTimeout(c,1900)}
